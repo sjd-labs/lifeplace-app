@@ -22,7 +22,7 @@ v1 system as it was; they no longer reflect the live product.**
 
 **Payments:** Stripe SDK &middot; Webhook signature verification &middot; Circuit breaker resilience
 
-**Infrastructure:** Fly.io &middot; Cloudflare Pages &middot; Cloudflare R2 &middot; Upstash Redis &middot; GitHub Actions CI/CD &middot; Sentry
+**Infrastructure:** Fly.io &middot; Cloudflare Pages &middot; Cloudflare R2 &middot; Upstash Redis &middot; Sentry
 
 ## Architecture
 
@@ -146,7 +146,6 @@ Client mobile application:
 - **Locust load tests** with 3 critical path smoke test scenarios
 - **Maestro E2E tests** for mobile (iOS simulator)
 - **Pre-commit hooks**: Ruff, Bandit (security), ESLint, TypeScript checks, Django system checks, conventional commits
-- **GitHub Actions CI/CD**: Backend tests (PostgreSQL 16), frontend matrix builds (type-check → lint → test → build), automated Fly.io deployment, Sentry release tracking
 
 ## Project Structure
 
@@ -168,11 +167,10 @@ lifeplace-app/
 │   ├── app/                    # Expo Router file-based routes
 │   ├── src/                    # Components, hooks, APIs, stores, services
 │   └── .maestro/               # E2E test flows
-├── docs/                        # Architecture decisions, testing strategies, compliance
-│   ├── architecture/           # ADR-001: Timezone handling
-│   ├── testing/                # Testing strategy documents
-│   └── compliance/             # DPA compliance documentation
-└── .github/workflows/           # CI/CD pipelines
+└── docs/                        # Architecture decisions, testing strategies, compliance
+    ├── architecture/           # ADR-001: Timezone handling
+    ├── testing/                # Testing strategy documents
+    └── compliance/             # DPA compliance documentation
 ```
 
 ## Codebase Stats
